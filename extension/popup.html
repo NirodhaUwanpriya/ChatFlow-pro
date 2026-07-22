@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ChatFlow Pro</title>
+<!-- Note: In a production MV3 environment, Tailwind CSS should be compiled locally rather than fetched via CDN due to strict CSP rules -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .glass-panel { background: rgba(30, 41, 59, 0.6); backdrop-filter: blur(12px); border: 1px solid #334155; }
+    .ambient-glow { box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5); }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+    .active-tab-pill { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+</style>
+<script id="tailwind-config">
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                colors: { primary: "#adc6ff", "primary-container": "#4d8eff", "on-primary-container": "#00285d", background: "#0b1326", surface: "#0b1326", "on-surface": "#dae2fd", "surface-variant": "#2d3449", "on-surface-variant": "#c2c6d6", "outline-variant": "#424754", "surface-container": "#171f33", "surface-container-high": "#222a3d", "surface-container-highest": "#2d3449", "secondary-container": "#3131c0", "on-secondary-container": "#b0b2ff" },
+                fontFamily: { "label-sm": ["Geist"], "label-md": ["Geist"], "headline-md": ["Inter"], "headline-lg": ["Inter"], "body-md": ["Inter"] },
+                spacing: { "container-padding": "16px", "inner-padding": "8px", "element-gap": "12px" }
+            }
+        }
+    }
+</script>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary/30 min-h-screen flex items-center justify-center p-4 w-[480px] h-[720px] m-0 overflow-hidden">
+<div class="w-full h-full glass-panel flex flex-col overflow-hidden relative">
+    <header class="bg-surface/60 backdrop-blur-xl flex justify-between items-center w-full px-container-padding py-inner-padding border-b border-outline-variant shadow-sm z-50">
+        <div class="flex flex-col">
+            <h1 class="font-headline-lg font-bold tracking-tight text-primary">ChatFlow Pro</h1>
+            <span class="font-label-sm text-on-surface-variant uppercase tracking-widest">Precision Data Portability</span>
+        </div>
+        <button id="quick-export-btn" class="bg-primary-container text-on-primary-container px-4 py-2 rounded-lg font-bold active:scale-95 transition-transform shadow-md hover:brightness-110">Quick Export</button>
+    </header>
+
+    <div class="flex flex-1 overflow-hidden">
+        <nav class="flex flex-col h-full w-[80px] p-inner-padding gap-element-gap bg-surface-container/80 backdrop-blur-xl border-r border-outline-variant">
+            <button id="tab-main" class="w-full aspect-square flex flex-col items-center justify-center rounded-lg bg-secondary-container text-on-secondary-container transition-all group">
+                <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">bolt</span>
+                <span class="text-[9px] font-label-sm mt-1">Actions</span>
+            </button>
+            <button id="tab-custom" class="w-full aspect-square flex flex-col items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all group">
+                <span class="material-symbols-outlined text-2xl">tune</span>
+                <span class="text-[9px] font-label-sm mt-1">Setup</span>
+            </button>
+            <button id="tab-smart" class="w-full aspect-square flex flex-col items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all group">
+                <span class="material-symbols-outlined text-2xl">psychology</span>
+                <span class="text-[9px] font-label-sm mt-1">Smart</span>
+            </button>
+            <button id="tab-workflows" class="w-full aspect-square flex flex-col items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all group">
+                <span class="material-symbols-outlined text-2xl">query_stats</span>
+                <span class="text-[9px] font-label-sm mt-1">Flows</span>
+            </button>
+        </nav>
+
+        <main class="flex-1 overflow-y-auto p-container-padding space-y-6">
+            <div id="content-main" class="space-y-6 animate-in fade-in duration-500">
+                <section>
+                    <h2 class="font-headline-md mb-4 text-on-surface">Export Format</h2>
+                    <div class="grid grid-cols-3 gap-3 export-formats">
+                        <div class="bg-surface-container-high border border-outline-variant p-3 rounded-xl flex flex-col items-center gap-2 hover:bg-surface-variant/50 cursor-pointer active:scale-95">
+                            <span class="material-symbols-outlined text-primary text-3xl">picture_as_pdf</span>
+                            <span class="font-label-md">PDF</span>
+                        </div>
+                        <div class="bg-surface-container-high border border-outline-variant p-3 rounded-xl flex flex-col items-center gap-2 hover:bg-surface-variant/50 cursor-pointer active:scale-95">
+                            <span class="material-symbols-outlined text-primary text-3xl">markdown</span>
+                            <span class="font-label-md">MD</span>
+                        </div>
+                        <div class="bg-surface-container-high border border-outline-variant p-3 rounded-xl flex flex-col items-center gap-2 hover:bg-surface-variant/50 cursor-pointer active:scale-95">
+                            <span class="material-symbols-outlined text-primary text-3xl">description</span>
+                            <span class="font-label-md">DOCX</span>
+                        </div>
+                        <div class="bg-surface-container-high border border-outline-variant p-3 rounded-xl flex flex-col items-center gap-2 hover:bg-surface-variant/50 cursor-pointer active:scale-95">
+                            <span class="material-symbols-outlined text-primary text-3xl">html</span>
+                            <span class="font-label-md">HTML</span>
+                        </div>
+                        <div class="bg-surface-container-high border border-outline-variant p-3 rounded-xl flex flex-col items-center gap-2 hover:bg-surface-variant/50 cursor-pointer active:scale-95">
+                            <span class="material-symbols-outlined text-primary text-3xl">data_object</span>
+                            <span class="font-label-md">JSON</span>
+                        </div>
+                        <div class="bg-surface-container-high border border-outline-variant p-3 rounded-xl flex flex-col items-center gap-2 hover:bg-surface-variant/50 cursor-pointer active:scale-95">
+                            <span class="material-symbols-outlined text-primary text-3xl">text_snippet</span>
+                            <span class="font-label-md">TXT</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div id="content-custom" class="hidden space-y-6 animate-in slide-in-from-right-4 duration-300">
+                <section class="space-y-4">
+                    <h2 class="font-headline-md text-on-surface">Layout Engine</h2>
+                    <div class="space-y-3 pt-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-body-md text-on-surface">Hide Reasoning Steps</span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input id="hideReasoning" type="checkbox" checked class="sr-only peer"/>
+                                <div class="w-10 h-5 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div id="content-smart" class="hidden">Smart features incoming...</div>
+            <div id="content-workflows" class="hidden">Workflows incoming...</div>
+        </main>
+    </div>
+
+    <footer id="progress-footer" class="mt-auto bg-surface-container-high/80 backdrop-blur-md p-4 border-t border-outline-variant hidden">
+        <div class="flex justify-between items-center mb-2">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                <span class="font-label-md text-on-surface" id="progress-text">Exporting session data...</span>
+            </div>
+        </div>
+        <div class="w-full h-1.5 bg-surface-variant rounded-full overflow-hidden">
+            <div class="h-full bg-primary w-full shadow-[0_0_8px_rgba(173,198,255,0.6)] animate-[pulse_1s_infinite]"></div>
+        </div>
+    </footer>
+</div>
+<script src="exporter.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

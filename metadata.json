@@ -1,0 +1,6 @@
+{
+  "name": "ChatFlow Pro",
+  "description": "A Manifest V3 Chrome Extension to export AI chats from ChatGPT, Claude, Gemini, etc.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

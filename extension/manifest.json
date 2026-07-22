@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "ChatFlow Pro",
+  "short_name": "ChatFlow Pro",
+  "version": "1.0.0",
+  "description": "Precision Data Portability for major AI platforms (ChatGPT, Claude, Gemini, etc.).",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "*://chatgpt.com/*",
+    "*://claude.ai/*",
+    "*://gemini.google.com/*",
+    "*://www.perplexity.ai/*",
+    "*://chat.deepseek.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ChatFlow Pro"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
